@@ -1,11 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import chatgptLogo from '../chatgpt logo.png';
-import claudeLogo from '../claude logo.png';
-import geminiLogo from '../gemini logo.png';
-import copilotLogo from '../github copilot.png';
-import perplexityLogo from '../perplexity logo.png';
-import midjourneyLogo from '../midjourney logo.png';
-
 const assetUrl = (path) => `${import.meta.env.BASE_URL}assets/${path.split('/').map(encodeURIComponent).join('/')}`;
 
 const profilePic = assetUrl('profile.jpeg');
@@ -213,72 +206,76 @@ const projectStats = [
   { value: '11', label: 'Real-Life Highlights', color: 'text-[#7C3AED]' },
 ]
 
-const aiTools = [
+const creativeTools = [
   {
-    name: 'ChatGPT',
-    maker: 'OpenAI',
-    logo: chatgptLogo,
+    name: 'Photoshop',
+    maker: 'Adobe · IMAGE EDITING',
+    mark: 'Ps',
+    color: '#31A8FF',
+    glow: 'rgba(49, 168, 255, 0.3)',
+    fill: '#071D32',
     side: 'left',
     position: '4%',
     edgeShift: '0rem',
-    bestUse: 'Brainstorm, draft, explain ideas, and work through everyday coding or planning questions.',
-    why: 'Its conversational workflow makes it easy to refine an answer with follow-up questions and adapt it to different tasks.',
-    accent: 'text-[#22D3EE] border-[#22D3EE]/30 from-[#22D3EE]/15',
+    bestUse: 'Retouch photos, build layered composites, and create polished digital artwork.',
+    why: 'Layers, masks, and adjustment tools let you refine details while keeping edits flexible.',
+    tip: 'Designer tip: use masks for clean, reversible edits.',
   },
   {
-    name: 'Claude',
-    maker: 'Anthropic',
-    logo: claudeLogo,
+    name: 'Illustrator',
+    maker: 'Adobe · VECTOR DESIGN',
+    mark: 'Ai',
+    color: '#FF9A00',
+    glow: 'rgba(255, 154, 0, 0.3)',
+    fill: '#2B1600',
     side: 'left',
-    position: '28%',
+    position: '34%',
     edgeShift: '1.75rem',
-    bestUse: 'Analyze long documents, refine detailed writing, and review complex code.',
-    why: 'Its long-context strengths help it keep more source material in view and return thoughtful, structured summaries or feedback.',
-    accent: 'text-[#C4B5FD] border-[#A78BFA]/30 from-[#A78BFA]/15',
+    bestUse: 'Design logos, icons, lettering, and illustrations that need to scale cleanly.',
+    why: 'Vector paths stay sharp at any size, from tiny interface icons to large-format graphics.',
+    tip: 'Designer tip: use artboards to explore logo variations side by side.',
   },
   {
-    name: 'Gemini',
-    maker: 'Google',
-    logo: geminiLogo,
-    side: 'left',
-    position: '59%',
-    edgeShift: '1.25rem',
-    bestUse: 'Work with mixed text and visual inputs such as images, screenshots, and charts.',
-    why: 'Its multimodal design is useful when a task needs context from more than plain text.',
-    accent: 'text-[#67E8F9] border-[#22D3EE]/30 from-[#22D3EE]/15',
-  },
-  {
-    name: 'GitHub Copilot',
-    maker: 'GitHub',
-    logo: copilotLogo,
+    name: 'After Effects',
+    maker: 'Adobe · MOTION GRAPHICS',
+    mark: 'Ae',
+    color: '#9999FF',
+    glow: 'rgba(153, 153, 255, 0.34)',
+    fill: '#17163B',
     side: 'right',
-    position: '13%',
+    position: '11%',
     edgeShift: '1rem',
-    bestUse: 'Write, complete, refactor, and explain code while working in your editor.',
-    why: 'It can use your coding context to offer suggestions right where you build and test.',
-    accent: 'text-[#C4B5FD] border-[#A78BFA]/30 from-[#A78BFA]/15',
+    bestUse: 'Animate titles, create motion graphics, and add visual effects to video.',
+    why: 'Keyframes and compositing give precise control over how every element moves and layers.',
+    tip: 'Designer tip: pre-compose related layers to keep a project tidy.',
   },
   {
-    name: 'Perplexity',
-    maker: 'Perplexity AI',
-    logo: perplexityLogo,
+    name: 'Premiere Pro',
+    maker: 'Adobe · VIDEO EDITING',
+    mark: 'Pr',
+    color: '#9999FF',
+    glow: 'rgba(153, 153, 255, 0.34)',
+    fill: '#17163B',
     side: 'right',
     position: '43%',
     edgeShift: '0rem',
-    bestUse: 'Research current topics and find useful sources to investigate.',
-    why: 'It pairs concise answers with source links, making it easier to trace claims and verify details.',
-    accent: 'text-[#67E8F9] border-[#22D3EE]/30 from-[#22D3EE]/15',
+    bestUse: 'Edit video, shape pacing, mix audio, and finish a project for delivery.',
+    why: 'A flexible timeline keeps footage, sound, and transitions together through the edit.',
+    tip: 'Designer tip: create proxies to make large video projects easier to edit.',
   },
   {
-    name: 'Midjourney',
-    maker: 'Midjourney',
-    logo: midjourneyLogo,
+    name: 'CorelDRAW',
+    maker: 'COREL · VECTOR & PRINT',
+    mark: 'CD',
+    color: '#77C043',
+    glow: 'rgba(119, 192, 67, 0.3)',
+    fill: '#142311',
     side: 'right',
     position: '76%',
     edgeShift: '1.5rem',
-    bestUse: 'Create visual concepts, moodboards, and stylized image variations.',
-    why: 'It turns natural-language prompts into images, making visual exploration and style iteration fast.',
-    accent: 'text-[#C4B5FD] border-[#A78BFA]/30 from-[#A78BFA]/15',
+    bestUse: 'Build print-ready logos, posters, signage, and detailed vector illustrations.',
+    why: 'Its vector and page-layout tools make it practical for artwork that moves from screen to print.',
+    tip: 'Designer tip: confirm bleed and color mode before sending artwork to print.',
   },
 ]
 
@@ -443,26 +440,31 @@ function App() {
         </div>
       </section>
 
-      <aside id="ai-toolkit" className="ai-side-bubbles" aria-label="AI model bubbles">
-        {aiTools.map((tool) => (
+      <aside id="creative-toolkit" className="creative-side-bubbles" aria-label="Creative software bubbles">
+        {creativeTools.map((tool) => (
           <details
             key={tool.name}
-            className={`ai-bubble-dock ai-bubble-${tool.side}`}
+            className={`creative-bubble-dock creative-bubble-${tool.side}`}
             style={{ top: tool.position, '--edge-shift': tool.edgeShift }}
           >
             <summary
-              className={`ai-bubble-trigger border-2 ${tool.accent.split(' ')[0]} ${tool.accent.split(' ')[1]}`}
-              aria-label={`Show ${tool.name} use case`}
+              className="creative-bubble-trigger"
+              aria-label={`Show ${tool.name} design tip`}
+              style={{ '--app-accent': tool.color, '--app-fill': tool.fill, '--app-glow': tool.glow }}
             >
-              <img src={tool.logo} alt="" aria-hidden="true" className="ai-bubble-logo" decoding="async" />
+              <span className="creative-bubble-mark" aria-hidden="true">
+                {tool.mark}
+              </span>
+              <span className="creative-bubble-label">{tool.name}</span>
             </summary>
-            <div className="ai-bubble-panel rounded-2xl border border-white/10 bg-[#0B1220]/95 p-5 shadow-[0_18px_48px_rgba(2,6,23,0.6)] backdrop-blur-xl">
-              <p className="text-xs uppercase tracking-[0.16em] text-gray-500">{tool.maker}</p>
+            <div className="creative-bubble-panel rounded-2xl border border-white/10 bg-[#0B1220]/95 p-5 shadow-[0_18px_48px_rgba(2,6,23,0.6)] backdrop-blur-xl">
+              <p className="text-xs uppercase tracking-[0.12em] text-gray-500">{tool.maker}</p>
               <h3 className="text-lg font-bold mt-1 text-white">{tool.name}</h3>
-              <p className={`text-sm font-semibold mt-4 ${tool.accent.split(' ')[0]}`}>Best use</p>
+              <p className="text-sm font-semibold mt-4" style={{ color: tool.color }}>Best use</p>
               <p className="text-sm text-gray-300 mt-1 leading-relaxed">{tool.bestUse}</p>
-              <p className={`text-sm font-semibold mt-4 ${tool.accent.split(' ')[0]}`}>Why</p>
+              <p className="text-sm font-semibold mt-4" style={{ color: tool.color }}>Why it works</p>
               <p className="text-sm text-gray-300 mt-1 leading-relaxed">{tool.why}</p>
+              <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs leading-relaxed text-gray-400">{tool.tip}</p>
             </div>
           </details>
         ))}
