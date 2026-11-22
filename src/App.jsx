@@ -100,6 +100,17 @@ const photoshopIllustratorWorks = [
   },
 ].map((work) => ({ ...work, src: assetUrl(`elegante/${work.file}`) }))
 
+const creativeDesignProjects = [
+  {
+    id: 'elegante',
+    name: 'ELEGANTE',
+    category: 'Handmade jewellery & crafts',
+    description: 'A warm, botanical visual direction for a handmade jewellery brand, spanning the identity, product visuals, and campaign artwork.',
+    tools: ['Photoshop', 'Illustrator', 'Product campaign'],
+    gallery: photoshopIllustratorWorks,
+  },
+]
+
 
 const realLifeHighlights = [
   {
@@ -338,8 +349,11 @@ const creativeTools = [
 
 function App() {
   const [openGallery, setOpenGallery] = useState(null)
+  const [hoveredCreativeProject, setHoveredCreativeProject] = useState(null)
+  const [pinnedCreativeProject, setPinnedCreativeProject] = useState(null)
   const projectVideoRefs = useRef(new Map())
   const highlightVideoRefs = useRef(new Map())
+  const isCreativeProjectOpen = (projectId) => hoveredCreativeProject === projectId || pinnedCreativeProject === projectId
 
   useEffect(() => {
     const players = [
@@ -370,7 +384,7 @@ function App() {
   }, [])
 
   return (
-    <div className="bg-[#070B14] text-white min-h-screen overflow-hidden relative isolate">
+    <div className="portfolio-site bg-[#070B14] text-white min-h-screen overflow-hidden relative isolate">
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <img
           src={backgroundMe}
@@ -395,7 +409,7 @@ function App() {
       <div className="absolute top-0 left-0 z-0 w-96 h-96 bg-[#7C3AED]/20 blur-[150px] rounded-full"></div>
       <div className="absolute bottom-0 right-0 z-0 w-96 h-96 bg-[#22D3EE]/20 blur-[150px] rounded-full"></div>
 
-      <nav className="sticky top-0 z-50 flex justify-between items-center px-8 md:px-16 py-6 backdrop-blur-xl bg-white/5 border-b border-white/10">
+      <nav className="portfolio-nav sticky top-0 z-50 flex justify-between items-center px-8 md:px-16 py-6 backdrop-blur-xl bg-white/5 border-b border-white/10">
         <a href="#home" className="text-2xl font-bold text-[#7C3AED]">
           SHASHIKA MUNASINGHE
         </a>
@@ -433,8 +447,8 @@ function App() {
         </ul>
       </nav>
 
-      <section id="home" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 py-20 flex flex-col lg:flex-row items-center justify-between">
-        <div className="max-w-2xl z-10">
+      <section id="home" className="portfolio-hero relative z-10 max-w-7xl mx-auto px-8 md:px-16 py-20 flex flex-col lg:flex-row items-center justify-between">
+        <div className="portfolio-hero-copy max-w-2xl z-10">
           <p className="text-[#22D3EE] mb-3 text-lg">
             Welcome to my portfolio
           </p>
@@ -450,18 +464,18 @@ function App() {
           <p className="text-gray-400 mt-8 text-lg leading-relaxed">
             Creative Technologist and Computing Graduate with expertise in software development, IT solutions, graphic design, and digital media. Passionate about building innovative applications, solving complex technical problems, and creating engaging digital experiences that combine technology with creativity.
           </p>
-          <div className="flex gap-4 mt-10">
-            <a href="#projects" className="bg-[#7C3AED] hover:bg-[#6D28D9] px-8 py-3 rounded-lg transition">
+          <div className="portfolio-hero-actions flex gap-4 mt-10">
+            <a href="#projects" className="portfolio-primary-button bg-[#7C3AED] hover:bg-[#6D28D9] px-8 py-3 rounded-lg transition">
               View Projects
             </a>
             
           </div>
         </div>
 
-        <div className="mt-16 lg:mt-0 z-10">
+        <div className="portfolio-portrait-wrap mt-16 lg:mt-0 z-10">
           <div className="relative">
             <div className="absolute inset-0 bg-[#7C3AED]/30 blur-3xl rounded-full"></div>
-            <div className="w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full overflow-hidden border border-white/10 bg-white/5 backdrop-blur-xl relative">
+            <div className="portfolio-portrait w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full overflow-hidden border border-white/10 bg-white/5 backdrop-blur-xl relative">
               <img
                 src={profilePic}
                 alt="Shashika Munasinghe"
@@ -473,10 +487,10 @@ function App() {
       </section>
 
 
-      <section id="about" className="relative z-10 max-w-5xl mx-auto px-8 md:px-16 pb-20">
+      <section id="about" className="portfolio-stats relative z-10 max-w-5xl mx-auto px-8 md:px-16 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projectStats.map((stat) => (
-            <div key={stat.label} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg p-8 text-center">
+            <div key={stat.label} className="portfolio-stat bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg p-8 text-center">
               <h3 className={`text-4xl font-bold ${stat.color}`}>
                 {stat.value}
               </h3>
@@ -488,8 +502,8 @@ function App() {
         </div>
       </section>
 
-      <section id="skills" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="border border-white/10 bg-white/5 rounded-lg p-8 md:p-10">
+      <section id="skills" className="portfolio-skills relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-skills-panel border border-white/10 bg-white/5 rounded-lg p-8 md:p-10">
           <p className="text-[#22D3EE] mb-3 text-lg">Skills</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Design, Development, and Digital Media</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-gray-300">
@@ -532,8 +546,8 @@ function App() {
         ))}
       </aside>
 
-      <section id="projects" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <section id="projects" className="portfolio-projects relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <p className="text-[#22D3EE] mb-3 text-lg">
               Selected work
@@ -560,12 +574,12 @@ function App() {
               </div>
               <div className="grid md:grid-cols-3 gap-6">
                 {group.projects.map((project) => (
-                  <article key={project.title} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg overflow-hidden flex flex-col relative">
+                  <article key={project.title} className="portfolio-project-card bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg overflow-hidden flex flex-col relative">
                     {project.gallery && (
                       <button
                         type="button"
                         onClick={() => setOpenGallery(project)}
-                        className="grid grid-cols-2 gap-1 h-56 p-2 bg-[#070B14]/80 border-b border-white/10 group relative overflow-hidden z-0"
+                        className="portfolio-project-media grid grid-cols-2 gap-1 h-56 p-2 bg-[#070B14]/80 border-b border-white/10 group relative overflow-hidden z-0"
                         aria-label={`Open ${project.title} gallery`}
                       >
                         {project.gallery.slice(0, 4).map((image) => (
@@ -616,7 +630,7 @@ function App() {
                         }}
                       />
                     )}
-                    <div className="p-6 flex flex-col flex-1 relative z-10">
+                    <div className="portfolio-project-content p-6 flex flex-col flex-1 relative z-10">
                       <p className="text-sm uppercase tracking-[0.18em] text-gray-500 mb-3">
                         {project.type}
                       </p>
@@ -661,73 +675,115 @@ function App() {
         </div>
       </section>
 
-      <section id="creative-work" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#D8BC82]/20 bg-white/[0.025] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.24)] md:p-10">
-          <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-[#D8BC82]/10 blur-[100px]" />
-          <div className="relative z-10">
-            <div className="mb-8 flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
-              <div className="max-w-2xl">
-                <p className="mb-3 text-sm uppercase tracking-[0.24em] text-[#D8BC82]">
-                  Creative design showcase
-                </p>
-                <h2 className="text-3xl font-bold md:text-5xl">
-                  Photoshop &amp; Illustrator
-                </h2>
-                <p className="mt-4 max-w-2xl leading-relaxed text-gray-400">
-                  A growing collection of image editing, vector design, and campaign work, starting with the ELEGANTE handmade jewellery project.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-end justify-between gap-5 border-t border-white/10 pt-5 xl:min-w-72 xl:justify-end xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-gray-500">Featured brand project</p>
-                  <h3 className="mt-1 font-serif text-3xl tracking-[0.16em] text-[#E8D5A6]">ELEGANTE</h3>
-                  <p className="mt-1 text-sm text-gray-400">Handmade jewellery &amp; crafts</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setOpenGallery({ title: 'Photoshop & Illustrator Work', gallery: photoshopIllustratorWorks })}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D8BC82]/35 px-4 py-2 text-sm font-medium text-[#E8D5A6] transition hover:border-[#D8BC82]/70 hover:bg-[#D8BC82]/10 focus-visible:outline-[#E8D5A6]"
-                >
-                  {photoshopIllustratorWorks.length} pieces
-                  <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="columns-1 gap-5 sm:columns-2 xl:columns-3">
-              {photoshopIllustratorWorks.map((work, index) => (
-                <button
-                  key={work.file}
-                  type="button"
-                  onClick={() => setOpenGallery({ title: 'Photoshop & Illustrator Work', gallery: photoshopIllustratorWorks })}
-                  aria-label={`Open creative design gallery, image ${index + 1}: ${work.title}`}
-                  className="group mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-[#0B1220] text-left shadow-[0_16px_40px_rgba(0,0,0,0.2)] transition duration-300 hover:-translate-y-1 hover:border-[#D8BC82]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.36)] focus-visible:outline-[#E8D5A6]"
-                >
-                  <div className="overflow-hidden bg-[#f4efe4]">
-                    <img
-                      src={work.src}
-                      alt={work.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="block h-auto w-full transition duration-500 group-hover:scale-[1.025]"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-3 px-4 py-3.5">
-                    <div>
-                      <p className="text-[0.65rem] uppercase tracking-[0.18em] text-[#D8BC82]">{work.category}</p>
-                      <p className="mt-1 text-sm font-medium text-white">{work.title}</p>
-                    </div>
-                    <span aria-hidden="true" className="text-lg text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#E8D5A6]">↗</span>
-                  </div>
-                </button>
-              ))}
-            </div>
+      <section id="creative-work" className="portfolio-section relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-16 pb-24">
+        <div className="section-heading-row">
+          <div>
+            <p className="section-eyebrow">Creative design showcase</p>
+            <h2 className="section-title">Photoshop &amp; Illustrator</h2>
+            <p className="section-description">A growing collection of image editing, vector design, and campaign work.</p>
           </div>
+          <p className="section-index">01 <span>—</span> VISUAL DESIGN</p>
+        </div>
+
+        <div className="creative-project-grid">
+          {creativeDesignProjects.map((project) => {
+            const isExpanded = isCreativeProjectOpen(project.id)
+            const togglePinnedProject = () => {
+              setPinnedCreativeProject((current) => current === project.id ? null : project.id)
+            }
+
+            return (
+              <article
+                key={project.id}
+                className={`creative-project-card${isExpanded ? ' is-expanded' : ''}`}
+                onPointerEnter={() => setHoveredCreativeProject(project.id)}
+                onPointerLeave={() => setHoveredCreativeProject((current) => current === project.id ? null : current)}
+                onFocusCapture={() => setHoveredCreativeProject(project.id)}
+                onBlurCapture={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setHoveredCreativeProject(null)
+                  }
+                }}
+              >
+                <div className="creative-project-teaser">
+                  <button
+                    type="button"
+                    className="creative-project-stack"
+                    onClick={togglePinnedProject}
+                    aria-label={`${isExpanded ? 'Keep' : 'Expand'} ${project.name} project`}
+                    aria-expanded={isExpanded}
+                  >
+                    {project.gallery.slice(0, 3).map((work, index) => (
+                      <img
+                        key={work.file}
+                        src={work.src}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className={`creative-project-stack-image creative-project-stack-image-${index + 1}`}
+                      />
+                    ))}
+                    <span className="creative-project-count">{project.gallery.length} pieces</span>
+                  </button>
+
+                  <div className="creative-project-summary">
+                    <p className="creative-project-overline">Featured brand project</p>
+                    <h3>{project.name}</h3>
+                    <p className="creative-project-category">{project.category}</p>
+                    <p className="creative-project-description">{project.description}</p>
+                    <div className="creative-project-tools">
+                      {project.tools.map((tool) => <span key={tool}>{tool}</span>)}
+                    </div>
+                    <button
+                      type="button"
+                      className="creative-project-action"
+                      onClick={togglePinnedProject}
+                      aria-expanded={isExpanded}
+                    >
+                      {pinnedCreativeProject === project.id ? 'Close project' : isExpanded ? 'Keep project open' : 'Explore project'}
+                      <span aria-hidden="true">{pinnedCreativeProject === project.id ? '−' : '↗'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="creative-project-details" aria-hidden={!isExpanded} inert={!isExpanded}>
+                  <div className="creative-project-details-heading">
+                    <div>
+                      <p className="creative-project-overline">Full project</p>
+                      <h4>Identity, product visuals &amp; campaigns</h4>
+                    </div>
+                    <span>{project.gallery.length} selected pieces</span>
+                  </div>
+                  <div className="creative-project-gallery">
+                    {project.gallery.map((work, index) => (
+                      <button
+                        key={work.file}
+                        type="button"
+                        className="creative-project-work"
+                        onClick={() => setOpenGallery({ title: `${project.name} · ${work.title}`, gallery: project.gallery })}
+                        aria-label={`Open ${work.title}, item ${index + 1} of ${project.gallery.length}`}
+                      >
+                        <span className="creative-project-work-image">
+                          <img src={work.src} alt={work.alt} loading="lazy" decoding="async" />
+                          <span aria-hidden="true">↗</span>
+                        </span>
+                        <span className="creative-project-work-caption">
+                          <span>{work.category}</span>
+                          <strong>{work.title}</strong>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      <section id="real-life" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <section id="real-life" className="portfolio-real-life relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             <p className="text-[#22D3EE] mb-3 text-lg">
               Real-life work
@@ -743,8 +799,8 @@ function App() {
 
         <div className="space-y-8">
           {realLifeHighlights.map((highlight, index) => (
-            <article key={highlight.title} className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 items-stretch relative">
-              <div className={`border border-white/10 bg-white/5 rounded-lg overflow-hidden relative z-0 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+            <article key={highlight.title} className="portfolio-highlight-card grid lg:grid-cols-[1.1fr_0.9fr] gap-6 items-stretch relative">
+              <div className={`portfolio-highlight-media border border-white/10 bg-white/5 rounded-lg overflow-hidden relative z-0 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
                 {highlight.video ? (
                   <video
                     ref={(element) => {
@@ -779,7 +835,7 @@ function App() {
                   </div>
                 )}
               </div>
-              <div className="border border-white/10 bg-[#0B1220]/80 rounded-lg p-6 md:p-8 flex flex-col justify-between relative z-10">
+              <div className="portfolio-highlight-copy border border-white/10 bg-[#0B1220]/80 rounded-lg p-6 md:p-8 flex flex-col justify-between relative z-10">
                 <div>
                   <p className="text-sm uppercase tracking-[0.18em] text-gray-500 mb-3">
                     {highlight.type}
@@ -830,7 +886,7 @@ function App() {
       </section>
 
       {openGallery && (
-        <div className="fixed inset-0 z-[100] bg-[#02040A]/90 backdrop-blur-xl px-5 py-6 md:px-10 md:py-8 overflow-y-auto">
+        <div className="portfolio-gallery-overlay fixed inset-0 z-[100] bg-[#02040A]/90 backdrop-blur-xl px-5 py-6 md:px-10 md:py-8 overflow-y-auto">
           <div className="max-w-7xl mx-auto">
             <div className="sticky top-0 z-20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#02040A]/90 backdrop-blur-xl border-b border-white/10 pb-5">
               <div>
@@ -872,7 +928,7 @@ function App() {
         </div>
       )}
 
-      <footer className="relative z-10 border-t border-white/10 bg-gradient-to-b from-transparent to-[#0a0e17]/50 backdrop-blur-md">
+      <footer className="portfolio-footer relative z-10 border-t border-white/10 bg-gradient-to-b from-transparent to-[#0a0e17]/50 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-8 md:px-16 py-12 md:py-16">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div>
