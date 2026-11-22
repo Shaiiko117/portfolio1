@@ -43,6 +43,63 @@ const finalDesignGallery = [
   title: file.replace(/\.[^/.]+$/, '').replace(/^\d+\s*/, ''),
 }))
 
+const photoshopIllustratorWorks = [
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.48 PM (1).jpeg',
+    title: 'ELEGANTE Brand Identity',
+    category: 'Logo design',
+    alt: 'Gold ELEGANTE emblem and wordmark on a warm ivory background',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.27 PM.jpeg',
+    title: 'Golden Hour Beadwork',
+    category: 'Product visual',
+    alt: 'Handmade amber and pearl bracelet arranged with a golden flower',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.46 PM.jpeg',
+    title: 'Horizon Dawn',
+    category: 'Campaign artwork',
+    alt: 'Horizon Dawn handmade bracelet campaign in warm golden tones',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.46 PM (1).jpeg',
+    title: 'Maroon Beadwork',
+    category: 'Product visual',
+    alt: 'Maroon crystal and pearl bracelet styled with deep red roses',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.46 PM (2).jpeg',
+    title: 'Maroon Sage',
+    category: 'Campaign artwork',
+    alt: 'Maroon Sage handmade bracelet promotional design',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.47 PM (1).jpeg',
+    title: 'Scarlet Beadwork',
+    category: 'Product visual',
+    alt: 'Scarlet red crystal and pearl bracelet on a soft knitted display',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.47 PM (2).jpeg',
+    title: 'Scarlet Blossom',
+    category: 'Campaign artwork',
+    alt: 'Scarlet Blossom bracelet campaign artwork with floral styling',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.47 PM.jpeg',
+    title: 'Ivy Pearl',
+    category: 'Campaign artwork',
+    alt: 'Ivy Pearl green crystal bracelet promotional design',
+  },
+  {
+    file: 'WhatsApp Image 2026-11-22 at 12.42.48 PM.jpeg',
+    title: 'Ivy Beadwork',
+    category: 'Product visual',
+    alt: 'Green crystal and pearl handmade bracelet arranged with a white flower',
+  },
+].map((work) => ({ ...work, src: assetUrl(`elegante/${work.file}`) }))
+
 
 const realLifeHighlights = [
   {
@@ -342,7 +399,7 @@ function App() {
         <a href="#home" className="text-2xl font-bold text-[#7C3AED]">
           SHASHIKA MUNASINGHE
         </a>
-        <ul className="hidden md:flex gap-10 text-gray-300" aria-label="Primary">
+        <ul className="hidden md:flex md:gap-4 lg:gap-8 text-sm lg:text-base text-gray-300" aria-label="Primary">
           <li>
             <a href="#home" className="hover:text-[#22D3EE] transition">
               Home
@@ -356,6 +413,11 @@ function App() {
           <li>
             <a href="#projects" className="hover:text-[#22D3EE] transition">
               Projects
+            </a>
+          </li>
+          <li>
+            <a href="#creative-work" className="hover:text-[#22D3EE] transition">
+              Creative Work
             </a>
           </li>
           <li>
@@ -596,6 +658,71 @@ function App() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="creative-work" className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="relative overflow-hidden rounded-[2rem] border border-[#D8BC82]/20 bg-white/[0.025] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.24)] md:p-10">
+          <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-[#D8BC82]/10 blur-[100px]" />
+          <div className="relative z-10">
+            <div className="mb-8 flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
+              <div className="max-w-2xl">
+                <p className="mb-3 text-sm uppercase tracking-[0.24em] text-[#D8BC82]">
+                  Creative design showcase
+                </p>
+                <h2 className="text-3xl font-bold md:text-5xl">
+                  Photoshop &amp; Illustrator
+                </h2>
+                <p className="mt-4 max-w-2xl leading-relaxed text-gray-400">
+                  A growing collection of image editing, vector design, and campaign work, starting with the ELEGANTE handmade jewellery project.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-end justify-between gap-5 border-t border-white/10 pt-5 xl:min-w-72 xl:justify-end xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-gray-500">Featured brand project</p>
+                  <h3 className="mt-1 font-serif text-3xl tracking-[0.16em] text-[#E8D5A6]">ELEGANTE</h3>
+                  <p className="mt-1 text-sm text-gray-400">Handmade jewellery &amp; crafts</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenGallery({ title: 'Photoshop & Illustrator Work', gallery: photoshopIllustratorWorks })}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D8BC82]/35 px-4 py-2 text-sm font-medium text-[#E8D5A6] transition hover:border-[#D8BC82]/70 hover:bg-[#D8BC82]/10 focus-visible:outline-[#E8D5A6]"
+                >
+                  {photoshopIllustratorWorks.length} pieces
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="columns-1 gap-5 sm:columns-2 xl:columns-3">
+              {photoshopIllustratorWorks.map((work, index) => (
+                <button
+                  key={work.file}
+                  type="button"
+                  onClick={() => setOpenGallery({ title: 'Photoshop & Illustrator Work', gallery: photoshopIllustratorWorks })}
+                  aria-label={`Open creative design gallery, image ${index + 1}: ${work.title}`}
+                  className="group mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-[#0B1220] text-left shadow-[0_16px_40px_rgba(0,0,0,0.2)] transition duration-300 hover:-translate-y-1 hover:border-[#D8BC82]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.36)] focus-visible:outline-[#E8D5A6]"
+                >
+                  <div className="overflow-hidden bg-[#f4efe4]">
+                    <img
+                      src={work.src}
+                      alt={work.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full transition duration-500 group-hover:scale-[1.025]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                    <div>
+                      <p className="text-[0.65rem] uppercase tracking-[0.18em] text-[#D8BC82]">{work.category}</p>
+                      <p className="mt-1 text-sm font-medium text-white">{work.title}</p>
+                    </div>
+                    <span aria-hidden="true" className="text-lg text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-[#E8D5A6]">↗</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
