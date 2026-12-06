@@ -462,6 +462,32 @@ function App() {
             </a>
           </li>
         </ul>
+        <details className="portfolio-mobile-menu">
+          <summary aria-label="Open site navigation">
+            <span>Menu</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </summary>
+          <ul className="portfolio-mobile-menu-panel" aria-label="Mobile navigation">
+            {[
+              ['Home', '#home'],
+              ['About', '#about'],
+              ['Projects', '#projects'],
+              ['Websites', '#websites'],
+              ['Creative Work', '#creative-work'],
+              ['Real Life', '#real-life'],
+              ['Skills', '#skills'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} onClick={(event) => { event.currentTarget.closest('details').open = false }}>
+                  {label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </nav>
 
       <section id="home" className="portfolio-hero relative z-10 max-w-7xl mx-auto px-8 md:px-16 py-20 flex flex-col lg:flex-row items-center justify-between">
