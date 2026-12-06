@@ -196,9 +196,18 @@ const projectGroups = [
   },
   {
     title: 'UI/UX Projects',
-    intro: 'Product screens, flows, and interface systems focused on usability, visual clarity, and responsive layouts.',
+    intro: 'Responsive interfaces, product flows, and live web experiences focused on clarity and usability.',
     accent: 'text-[#22D3EE]',
     projects: [
+      {
+        title: 'ELEGANTE Bracelet Store',
+        type: 'Live e-commerce website',
+        description: 'Designed and developed a responsive storefront for handmade jewellery, with searchable collections, sorting and product details, WhatsApp catalog and inquiry links, plus a separate bracelet customizer.',
+        tools: ['E-commerce', 'Responsive Web', 'Product Discovery', 'WhatsApp Integration', 'Bracelet Customizer'],
+        image: photoshopIllustratorWorks[1].src,
+        projectUrl: 'https://elegante-bracelets.pages.dev',
+        linkLabel: 'Open Live Website',
+      },
       {
         title: 'Computer Store Interface',
         type: 'E-commerce UI',
@@ -656,14 +665,14 @@ function App() {
                           Open Full Gallery
                         </button>
                       )}
-                      {group.title === 'UI/UX Projects' && project.projectUrl && (
+                      {project.projectUrl && (
                         <a
                           href={project.projectUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="mt-6 inline-flex w-fit border border-[#22D3EE]/50 text-[#22D3EE] hover:bg-[#22D3EE] hover:text-[#070B14] rounded-md px-4 py-2 transition"
                         >
-                          View Full Project
+                          {project.linkLabel || 'View Full Project'}
                         </a>
                       )}
                     </div>
