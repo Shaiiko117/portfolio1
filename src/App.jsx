@@ -144,6 +144,18 @@ const realLifeHighlights = [
   },
 ]
 
+const websiteProjects = [
+  {
+    title: 'ELEGANTE Bracelet Store',
+    type: 'Live e-commerce website',
+    description: 'Designed and developed a responsive storefront for handmade jewellery, with searchable collections, sorting and product details, WhatsApp catalog and inquiry links, plus a separate bracelet customizer.',
+    features: ['E-commerce', 'Responsive Web', 'Product Discovery', 'WhatsApp Integration', 'Bracelet Customizer'],
+    image: photoshopIllustratorWorks[1].src,
+    imageAlt: photoshopIllustratorWorks[1].alt,
+    url: 'https://elegante-bracelets.pages.dev',
+  },
+]
+
 const projectGroups = [
   {
     title: 'Graphic Design Projects',
@@ -196,18 +208,9 @@ const projectGroups = [
   },
   {
     title: 'UI/UX Projects',
-    intro: 'Responsive interfaces, product flows, and live web experiences focused on clarity and usability.',
+    intro: 'Product screens, flows, and responsive interface systems focused on usability and visual clarity.',
     accent: 'text-[#22D3EE]',
     projects: [
-      {
-        title: 'ELEGANTE Bracelet Store',
-        type: 'Live e-commerce website',
-        description: 'Designed and developed a responsive storefront for handmade jewellery, with searchable collections, sorting and product details, WhatsApp catalog and inquiry links, plus a separate bracelet customizer.',
-        tools: ['E-commerce', 'Responsive Web', 'Product Discovery', 'WhatsApp Integration', 'Bracelet Customizer'],
-        image: photoshopIllustratorWorks[1].src,
-        projectUrl: 'https://elegante-bracelets.pages.dev',
-        linkLabel: 'Open Live Website',
-      },
       {
         title: 'Computer Store Interface',
         type: 'E-commerce UI',
@@ -436,6 +439,11 @@ function App() {
           <li>
             <a href="#projects" className="hover:text-[#22D3EE] transition">
               Projects
+            </a>
+          </li>
+          <li>
+            <a href="#websites" className="hover:text-[#22D3EE] transition">
+              Websites
             </a>
           </li>
           <li>
@@ -680,6 +688,46 @@ function App() {
                 ))}
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="websites" className="portfolio-websites relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p className="text-[#22D3EE] mb-3 text-lg">Web development</p>
+            <h2 className="text-4xl md:text-5xl font-bold">Websites</h2>
+          </div>
+          <p className="text-gray-400 md:max-w-md leading-relaxed">
+            Live web experiences I have designed and developed, bringing the interface and the working product together.
+          </p>
+        </div>
+
+        <div className="portfolio-website-grid">
+          {websiteProjects.map((website) => (
+            <article key={website.title} className="portfolio-website-card">
+              <a
+                href={website.url}
+                target="_blank"
+                rel="noreferrer"
+                className="portfolio-website-preview"
+                aria-label={`Visit ${website.title}`}
+              >
+                <img src={website.image} alt={website.imageAlt} loading="lazy" decoding="async" />
+                <span>Live website <span aria-hidden="true">↗</span></span>
+              </a>
+              <div className="portfolio-website-copy">
+                <p className="portfolio-website-type">{website.type}</p>
+                <h3>{website.title}</h3>
+                <p className="portfolio-website-description">{website.description}</p>
+                <div className="portfolio-website-features">
+                  {website.features.map((feature) => <span key={feature}>{feature}</span>)}
+                </div>
+                <a href={website.url} target="_blank" rel="noreferrer" className="portfolio-website-action">
+                  Open live website <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </section>

@@ -314,6 +314,147 @@ a {
   box-shadow: 0 28px 68px rgb(0 0 0 / 27%);
 }
 
+.portfolio-website-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.portfolio-website-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.45rem;
+  background: linear-gradient(145deg, rgb(17 24 40 / 96%), rgb(9 14 24 / 96%));
+  box-shadow: 0 22px 60px rgb(0 0 0 / 22%);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.portfolio-website-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(92 225 238 / 30%);
+  box-shadow: 0 30px 75px rgb(0 0 0 / 30%);
+}
+
+.portfolio-website-preview {
+  position: relative;
+  display: block;
+  min-height: 22rem;
+  overflow: hidden;
+  background: #e9e1d2;
+}
+
+.portfolio-website-preview::after {
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(180deg, transparent, rgb(9 12 18 / 38%));
+  content: '';
+  pointer-events: none;
+}
+
+.portfolio-website-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portfolio-website-card:hover .portfolio-website-preview img {
+  transform: scale(1.035);
+}
+
+.portfolio-website-preview > span {
+  position: absolute;
+  z-index: 1;
+  bottom: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  background: rgb(7 11 20 / 72%);
+  color: #fff;
+  font-size: 0.75rem;
+  backdrop-filter: blur(12px);
+}
+
+.portfolio-website-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.portfolio-website-type {
+  color: var(--portfolio-cyan);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.portfolio-website-copy h3 {
+  margin-top: 0.75rem;
+  color: #f1f3f7;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.portfolio-website-description {
+  margin-top: 1rem;
+  color: #aeb9cb;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.portfolio-website-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.portfolio-website-features span {
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 999px;
+  padding: 0.38rem 0.7rem;
+  background: rgb(255 255 255 / 4%);
+  color: #c6d0de;
+  font-size: 0.7rem;
+}
+
+.portfolio-website-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  margin-top: 1.5rem;
+  border: 1px solid rgb(92 225 238 / 40%);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  background: rgb(92 225 238 / 8%);
+  color: #8cebf0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-website-action:hover {
+  transform: translateY(-2px);
+  border-color: rgb(92 225 238 / 80%);
+  background: rgb(92 225 238 / 15%);
+}
+
 .portfolio-project-media {
   height: 14rem;
   border-color: rgb(255 255 255 / 7%);
@@ -1158,6 +1299,24 @@ a {
 
   .portfolio-project-media {
     height: 14rem;
+  }
+
+  .portfolio-websites {
+    padding-inline: 1.25rem;
+  }
+
+  .portfolio-website-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-website-preview,
+  .portfolio-website-preview img {
+    min-height: 0;
+    aspect-ratio: 1.35;
+  }
+
+  .portfolio-website-copy {
+    padding: 1.4rem;
   }
 
   .creative-side-bubbles {
