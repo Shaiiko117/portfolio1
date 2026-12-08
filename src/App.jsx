@@ -158,58 +158,9 @@ const websiteProjects = [
 
 const projectGroups = [
   {
-    title: 'Graphic Design Projects',
-    intro: 'Visual identity and digital media work including logos, promotional graphics, editing, and social content.',
-    accent: 'text-[#7C3AED]',
-    projects: [
-      {
-        title: 'Poster Design for Marketing',
-        type: 'Social Media Poster',
-        description: 'A custom poster layout emphasizing typography, composition, and visual hierarchy for a marketing piece.',
-        tools: ['Poster Design', 'Typography', 'Layout', 'Visual Branding'],
-        image: poster1,
-      },
-     {
-        title: 'Sports High Dynamic Edit ',
-        type: 'Sport Clip',
-        description: 'A high-energy sports highlight compilation including dynamic pacing, precise beat-matching, advanced color grading, custom transitions, immersive sound design, and animated stat overlays.',
-        tools: ['Video Editing', 'Sports', 'Intro'],
-        video: brandLogoIntro,
-      },
-      {
-        title: 'Alexander Live Logo Intro',
-        type: 'Logo intro video',
-        description: 'Animated a logo intro with motion, timing, and visual polish for a branded opening sequence.',
-        tools: ['Logo Animation', 'Motion', 'Intro Video'],
-        video: alexanderLogoIntro,
-      },
-      {
-        title: 'Creative Logo Motion',
-        type: 'Logo intro video',
-        description: 'Edited a compact logo motion piece with transitions, pacing, and a clean finishing style.',
-        tools: ['Video Editing', 'Brand Motion', 'Intro'],
-        video: creativeLogoIntro,
-      },
-            {
-        title: 'Logo Reveal',
-        type: 'Logo intro video',
-        description: 'A dynamic logo reveal with motion graphics, timing, and visual polish for a branded opening sequence.',
-        tools: ['Video Editing', 'Logo Intro', 'Intro', 'YouTube'],
-        video: ice,
-      },
-      {
-        title: 'Brand Logo Manual',
-        type: 'Brand identity gallery',
-        description: 'A full visual identity presentation including cover design, logo work, typography, color system, stationery, business card design, photography, and final contact page.',
-        tools: ['Brand Identity', 'Logo Design', 'Typography', 'Print Design'],
-        gallery: finalDesignGallery,
-      },
-    ],
-  },
-  {
     title: 'UI/UX Projects',
-    intro: 'Product screens, flows, and responsive interface systems focused on usability and visual clarity.',
-    accent: 'text-[#22D3EE]',
+    intro: 'Product interfaces, flows, and responsive design systems for web and mobile, focused on usability and visual clarity.',
+    accent: 'text-[#7C3AED]',
     projects: [
       {
         title: 'Computer Store Interface',
@@ -255,7 +206,7 @@ const projectGroups = [
   },
   {
     title: 'Development Projects',
-    intro: 'Applied academic and technical projects built around research, software development, data, and working prototypes.',
+    intro: 'Front-end and full-stack builds applying React, MERN, research, data, and working prototypes.',
     accent: 'text-[#22D3EE]',
     projects: [
       {
@@ -278,12 +229,61 @@ const projectGroups = [
       },
     ],
   },
+  {
+    title: 'Graphic Design Projects',
+    intro: 'The supporting visual layer: identity, posters, motion, and brand systems that sharpen how the web work looks.',
+    accent: 'text-[#7C3AED]',
+    projects: [
+      {
+        title: 'Poster Design for Marketing',
+        type: 'Social Media Poster',
+        description: 'A custom poster layout emphasizing typography, composition, and visual hierarchy for a marketing piece.',
+        tools: ['Poster Design', 'Typography', 'Layout', 'Visual Branding'],
+        image: poster1,
+      },
+      {
+        title: 'Sports High Dynamic Edit',
+        type: 'Sport Clip',
+        description: 'A high-energy sports highlight compilation including dynamic pacing, precise beat-matching, advanced color grading, custom transitions, immersive sound design, and animated stat overlays.',
+        tools: ['Video Editing', 'Sports', 'Intro'],
+        video: brandLogoIntro,
+      },
+      {
+        title: 'Alexander Live Logo Intro',
+        type: 'Logo intro video',
+        description: 'Animated a logo intro with motion, timing, and visual polish for a branded opening sequence.',
+        tools: ['Logo Animation', 'Motion', 'Intro Video'],
+        video: alexanderLogoIntro,
+      },
+      {
+        title: 'Creative Logo Motion',
+        type: 'Logo intro video',
+        description: 'Edited a compact logo motion piece with transitions, pacing, and a clean finishing style.',
+        tools: ['Video Editing', 'Brand Motion', 'Intro'],
+        video: creativeLogoIntro,
+      },
+      {
+        title: 'Logo Reveal',
+        type: 'Logo intro video',
+        description: 'A dynamic logo reveal with motion graphics, timing, and visual polish for a branded opening sequence.',
+        tools: ['Video Editing', 'Logo Intro', 'Intro', 'YouTube'],
+        video: ice,
+      },
+      {
+        title: 'Brand Logo Manual',
+        type: 'Brand identity gallery',
+        description: 'A full visual identity presentation including cover design, logo work, typography, color system, stationery, business card design, photography, and final contact page.',
+        tools: ['Brand Identity', 'Logo Design', 'Typography', 'Print Design'],
+        gallery: finalDesignGallery,
+      },
+    ],
+  },
 ]
 
 const projectStats = [
-  { value: '15', label: 'Official Projects Completed', color: 'text-[#7C3AED]' },
-  { value: '18', label: 'Published Projects', color: 'text-[#22D3EE]' },
-  { value: '11', label: 'Real-Life Highlights', color: 'text-[#7C3AED]' },
+  { value: '6', label: 'Web & UI/UX Projects', color: 'text-[#7C3AED]' },
+  { value: '3', label: 'Development Builds', color: 'text-[#22D3EE]' },
+  { value: '9', label: 'Graphic Design Pieces', color: 'text-[#7C3AED]' },
 ]
 
 const creativeTools = [
@@ -437,28 +437,28 @@ function App() {
             </a>
           </li>
           <li>
-            <a href="#projects" className="hover:text-[#22D3EE] transition">
-              Projects
-            </a>
-          </li>
-          <li>
             <a href="#websites" className="hover:text-[#22D3EE] transition">
               Websites
             </a>
           </li>
           <li>
-            <a href="#creative-work" className="hover:text-[#22D3EE] transition">
-              Creative Work
-            </a>
-          </li>
-          <li>
-            <a href="#real-life" className="hover:text-[#22D3EE] transition">
-              Real Life
+            <a href="#projects" className="hover:text-[#22D3EE] transition">
+              Projects
             </a>
           </li>
           <li>
             <a href="#skills" className="hover:text-[#22D3EE] transition">
               Skills
+            </a>
+          </li>
+          <li>
+            <a href="#creative-work" className="hover:text-[#22D3EE] transition">
+              Design Work
+            </a>
+          </li>
+          <li>
+            <a href="#real-life" className="hover:text-[#22D3EE] transition">
+              Real Life
             </a>
           </li>
         </ul>
@@ -473,11 +473,11 @@ function App() {
             {[
               ['Home', '#home'],
               ['About', '#about'],
-              ['Projects', '#projects'],
               ['Websites', '#websites'],
-              ['Creative Work', '#creative-work'],
-              ['Real Life', '#real-life'],
+              ['Projects', '#projects'],
               ['Skills', '#skills'],
+              ['Design Work', '#creative-work'],
+              ['Real Life', '#real-life'],
             ].map(([label, href]) => (
               <li key={href}>
                 <a href={href} onClick={(event) => { event.currentTarget.closest('details').open = false }}>
@@ -493,25 +493,30 @@ function App() {
       <section id="home" className="portfolio-hero relative z-10 max-w-7xl mx-auto px-8 md:px-16 py-20 flex flex-col lg:flex-row items-center justify-between">
         <div className="portfolio-hero-copy max-w-2xl z-10">
           <p className="text-[#22D3EE] mb-3 text-lg">
-            Welcome to my portfolio
+            Web design &amp; development
           </p>
           <h1 className="text-4xl md:text-7xl font-bold leading-tight">
             Shashika
             <span className="text-[#7C3AED]"> Munasinghe</span>
           </h1>
           <h2 className="text-3xl md:text-5xl font-bold mt-6 text-[#22D3EE]">
-            Graphic Designer
+            Web Designer
             <br />
-            & Creative Technologist
+            &amp; Developer
           </h2>
-          <p className="text-gray-400 mt-8 text-lg leading-relaxed">
-            Creative Technologist and Computing Graduate with expertise in software development, IT solutions, graphic design, and digital media. Passionate about building innovative applications, solving complex technical problems, and creating engaging digital experiences that combine technology with creativity.
+          <p className="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.22em] text-[#7C3AED]">
+            with a graphic design edge
           </p>
-          <div className="portfolio-hero-actions flex gap-4 mt-10">
-            <a href="#projects" className="portfolio-primary-button bg-[#7C3AED] hover:bg-[#6D28D9] px-8 py-3 rounded-lg transition">
-              View Projects
+          <p className="text-gray-400 mt-6 text-lg leading-relaxed">
+            I design and build responsive websites and web apps, from interface design in Figma through to React front ends and deployment. Computing graduate with a graphic designer&apos;s eye for branding, layout, and visual detail.
+          </p>
+          <div className="portfolio-hero-actions flex flex-wrap gap-4 mt-10">
+            <a href="#websites" className="portfolio-primary-button bg-[#7C3AED] hover:bg-[#6D28D9] px-8 py-3 rounded-lg transition">
+              View Websites
             </a>
-            
+            <a href="#projects" className="border border-[#22D3EE]/50 text-[#22D3EE] hover:bg-[#22D3EE] hover:text-[#070B14] px-8 py-3 rounded-lg transition">
+              Explore Projects
+            </a>
           </div>
         </div>
 
@@ -545,17 +550,43 @@ function App() {
         </div>
       </section>
 
-      <section id="skills" className="portfolio-skills relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="portfolio-skills-panel border border-white/10 bg-white/5 rounded-lg p-8 md:p-10">
-          <p className="text-[#22D3EE] mb-3 text-lg">Skills</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Design, Development, and Digital Media</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-gray-300">
-            {['Video Editing', 'Graphic Design', 'UI/UX Design', 'React Development', 'MERN Stack', 'Logo Design', 'Digital Products', 'Dashboard Design'].map((skill) => (
-              <div key={skill} className="border border-white/10 rounded-md px-4 py-3 bg-[#070B14]/60 flex items-center justify-center">
-                <p className="text-sm font-medium text-center">{skill}</p>
-              </div>
-            ))}
+      <section id="websites" className="portfolio-websites relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p className="text-[#22D3EE] mb-3 text-lg">Live web work</p>
+            <h2 className="text-4xl md:text-5xl font-bold">Websites</h2>
           </div>
+          <p className="text-gray-400 md:max-w-md leading-relaxed">
+            End-to-end web experiences I have designed and developed, from the interface in Figma through to the deployed product.
+          </p>
+        </div>
+
+        <div className="portfolio-website-grid">
+          {websiteProjects.map((website) => (
+            <article key={website.title} className="portfolio-website-card">
+              <a
+                href={website.url}
+                target="_blank"
+                rel="noreferrer"
+                className="portfolio-website-preview"
+                aria-label={`Visit ${website.title}`}
+              >
+                <img src={website.image} alt={website.imageAlt} loading="lazy" decoding="async" />
+                <span>Live website <span aria-hidden="true">↗</span></span>
+              </a>
+              <div className="portfolio-website-copy">
+                <p className="portfolio-website-type">{website.type}</p>
+                <h3>{website.title}</h3>
+                <p className="portfolio-website-description">{website.description}</p>
+                <div className="portfolio-website-features">
+                  {website.features.map((feature) => <span key={feature}>{feature}</span>)}
+                </div>
+                <a href={website.url} target="_blank" rel="noreferrer" className="portfolio-website-action">
+                  Open live website <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -593,14 +624,14 @@ function App() {
         <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <p className="text-[#22D3EE] mb-3 text-lg">
-              Selected work
+              Web &amp; product work
             </p>
             <h2 className="text-4xl md:text-5xl font-bold">
-              Projects Across Design and Development
+              Projects in Web &amp; Product Development
             </h2>
           </div>
           <p className="text-gray-400 md:max-w-md leading-relaxed">
-            A mix of graphic design pieces, UI/UX case work, and practical projects from academic and real-world builds.
+            UI/UX case studies and development builds first, with graphic design as the visual layer behind them.
           </p>
         </div>
 
@@ -718,54 +749,28 @@ function App() {
         </div>
       </section>
 
-      <section id="websites" className="portfolio-websites relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
-        <div className="portfolio-section-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-          <div>
-            <p className="text-[#22D3EE] mb-3 text-lg">Web development</p>
-            <h2 className="text-4xl md:text-5xl font-bold">Websites</h2>
-          </div>
-          <p className="text-gray-400 md:max-w-md leading-relaxed">
-            Live web experiences I have designed and developed, bringing the interface and the working product together.
-          </p>
-        </div>
-
-        <div className="portfolio-website-grid">
-          {websiteProjects.map((website) => (
-            <article key={website.title} className="portfolio-website-card">
-              <a
-                href={website.url}
-                target="_blank"
-                rel="noreferrer"
-                className="portfolio-website-preview"
-                aria-label={`Visit ${website.title}`}
-              >
-                <img src={website.image} alt={website.imageAlt} loading="lazy" decoding="async" />
-                <span>Live website <span aria-hidden="true">↗</span></span>
-              </a>
-              <div className="portfolio-website-copy">
-                <p className="portfolio-website-type">{website.type}</p>
-                <h3>{website.title}</h3>
-                <p className="portfolio-website-description">{website.description}</p>
-                <div className="portfolio-website-features">
-                  {website.features.map((feature) => <span key={feature}>{feature}</span>)}
-                </div>
-                <a href={website.url} target="_blank" rel="noreferrer" className="portfolio-website-action">
-                  Open live website <span aria-hidden="true">↗</span>
-                </a>
+      <section id="skills" className="portfolio-skills relative z-10 max-w-7xl mx-auto px-8 md:px-16 pb-24">
+        <div className="portfolio-skills-panel border border-white/10 bg-white/5 rounded-lg p-8 md:p-10">
+          <p className="text-[#22D3EE] mb-3 text-lg">Skills</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Web Design, Front-End Development &amp; Visual Craft</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-gray-300">
+            {['UI/UX Design', 'Responsive Web Design', 'React Development', 'Front-End Development', 'MERN Stack', 'Figma Prototyping', 'Graphic Design', 'Logo & Brand Identity'].map((skill) => (
+              <div key={skill} className="border border-white/10 rounded-md px-4 py-3 bg-[#070B14]/60 flex items-center justify-center">
+                <p className="text-sm font-medium text-center">{skill}</p>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="creative-work" className="portfolio-section relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-16 pb-24">
         <div className="section-heading-row">
           <div>
-            <p className="section-eyebrow">Creative design showcase</p>
+            <p className="section-eyebrow">The graphic design layer</p>
             <h2 className="section-title">Photoshop &amp; Illustrator</h2>
-            <p className="section-description">A growing collection of image editing, vector design, and campaign work.</p>
+            <p className="section-description">Image editing, vector design, and campaign work that feeds the visual side of my web projects.</p>
           </div>
-          <p className="section-index">01 <span>—</span> VISUAL DESIGN</p>
+          <p className="section-index"><span>—</span> VISUAL DESIGN</p>
         </div>
 
         <div className="creative-project-grid">
