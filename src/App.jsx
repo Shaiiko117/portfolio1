@@ -281,9 +281,9 @@ const projectGroups = [
 ]
 
 const projectStats = [
-  { value: '6', label: 'Web & UI/UX Projects', color: 'text-[#7C3AED]' },
-  { value: '3', label: 'Development Builds', color: 'text-[#22D3EE]' },
-  { value: '9', label: 'Graphic Design Pieces', color: 'text-[#7C3AED]' },
+  { value: '15', label: 'Official Projects Completed', color: 'text-[#7C3AED]' },
+  { value: '18', label: 'Published Projects', color: 'text-[#22D3EE]' },
+  { value: '11', label: 'Real-Life Highlights', color: 'text-[#7C3AED]' },
 ]
 
 const creativeTools = [
@@ -302,20 +302,6 @@ const creativeTools = [
     tip: 'Designer tip: use masks for clean, reversible edits.',
   },
   {
-    name: 'Illustrator',
-    maker: 'Adobe · VECTOR DESIGN',
-    mark: 'Ai',
-    color: '#FF9A00',
-    glow: 'rgba(255, 154, 0, 0.3)',
-    fill: '#2B1600',
-    side: 'left',
-    position: '34%',
-    edgeShift: '1.75rem',
-    bestUse: 'Design logos, icons, lettering, and illustrations that need to scale cleanly.',
-    why: 'Vector paths stay sharp at any size, from tiny interface icons to large-format graphics.',
-    tip: 'Designer tip: use artboards to explore logo variations side by side.',
-  },
-  {
     name: 'After Effects',
     maker: 'Adobe · MOTION GRAPHICS',
     mark: 'Ae',
@@ -330,6 +316,34 @@ const creativeTools = [
     tip: 'Designer tip: pre-compose related layers to keep a project tidy.',
   },
   {
+    name: 'React',
+    maker: 'React · UI LIBRARY',
+    mark: 'Re',
+    color: '#61DAFB',
+    glow: 'rgba(97, 218, 251, 0.3)',
+    fill: '#04222E',
+    side: 'right',
+    position: '22%',
+    edgeShift: '0.5rem',
+    bestUse: 'Build interactive, component-driven interfaces for modern websites and web apps.',
+    why: 'Reusable components and state-driven rendering keep complex interfaces maintainable.',
+    tip: 'Dev tip: keep components small and compose them rather than branching deeply.',
+  },
+  {
+    name: 'Figma',
+    maker: 'Figma · UI/UX DESIGN',
+    mark: 'Fi',
+    color: '#F24E1E',
+    glow: 'rgba(242, 78, 30, 0.3)',
+    fill: '#2A0F08',
+    side: 'left',
+    position: '30%',
+    edgeShift: '0.75rem',
+    bestUse: 'Design, prototype, and hand off responsive web and mobile interfaces.',
+    why: 'Shared components, auto layout, and live feedback keep design and build aligned.',
+    tip: 'Designer tip: name layers and build a small component library early.',
+  },
+  {
     name: 'Premiere Pro',
     maker: 'Adobe · VIDEO EDITING',
     mark: 'Pr',
@@ -337,11 +351,25 @@ const creativeTools = [
     glow: 'rgba(153, 153, 255, 0.34)',
     fill: '#17163B',
     side: 'right',
-    position: '43%',
+    position: '40%',
     edgeShift: '0rem',
     bestUse: 'Edit video, shape pacing, mix audio, and finish a project for delivery.',
     why: 'A flexible timeline keeps footage, sound, and transitions together through the edit.',
     tip: 'Designer tip: create proxies to make large video projects easier to edit.',
+  },
+  {
+    name: 'Illustrator',
+    maker: 'Adobe · VECTOR DESIGN',
+    mark: 'Ai',
+    color: '#FF9A00',
+    glow: 'rgba(255, 154, 0, 0.3)',
+    fill: '#2B1600',
+    side: 'left',
+    position: '48%',
+    edgeShift: '1.75rem',
+    bestUse: 'Design logos, icons, lettering, and illustrations that need to scale cleanly.',
+    why: 'Vector paths stay sharp at any size, from tiny interface icons to large-format graphics.',
+    tip: 'Designer tip: use artboards to explore logo variations side by side.',
   },
   {
     name: 'CorelDRAW',
@@ -351,11 +379,39 @@ const creativeTools = [
     glow: 'rgba(119, 192, 67, 0.3)',
     fill: '#142311',
     side: 'right',
-    position: '76%',
+    position: '58%',
     edgeShift: '1.5rem',
     bestUse: 'Build print-ready logos, posters, signage, and detailed vector illustrations.',
     why: 'Its vector and page-layout tools make it practical for artwork that moves from screen to print.',
     tip: 'Designer tip: confirm bleed and color mode before sending artwork to print.',
+  },
+  {
+    name: 'Node.js',
+    maker: 'Node.js · JAVASCRIPT RUNTIME',
+    mark: 'JS',
+    color: '#5FA04E',
+    glow: 'rgba(95, 160, 78, 0.3)',
+    fill: '#0E2410',
+    side: 'left',
+    position: '66%',
+    edgeShift: '0rem',
+    bestUse: 'Run JavaScript on the server and power the back end of web applications.',
+    why: 'One language across front end and back end keeps APIs, tooling, and handoffs consistent.',
+    tip: 'Dev tip: keep secrets in environment variables, never in code.',
+  },
+  {
+    name: 'GitHub',
+    maker: 'GitHub · VERSION CONTROL',
+    mark: 'GH',
+    color: '#E6EDF3',
+    glow: 'rgba(230, 237, 243, 0.24)',
+    fill: '#161B22',
+    side: 'left',
+    position: '84%',
+    edgeShift: '1.25rem',
+    bestUse: 'Host repositories, review code, and ship web projects with a clear version history.',
+    why: 'Branches, pull requests, and Actions keep collaboration and deployment organized.',
+    tip: 'Dev tip: let GitHub Actions build and deploy on every push.',
   },
 ]
 
@@ -590,7 +646,7 @@ function App() {
         </div>
       </section>
 
-      <aside id="creative-toolkit" className="creative-side-bubbles" aria-label="Creative software bubbles">
+      <aside id="creative-toolkit" className="creative-side-bubbles" aria-label="Design and development software bubbles">
         {creativeTools.map((tool) => (
           <details
             key={tool.name}

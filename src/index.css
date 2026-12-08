@@ -1136,6 +1136,42 @@ a {
   --float-rebound-shift: -8px;
 }
 
+.creative-bubble-dock:nth-child(6) {
+  --float-duration: 7.2s;
+  --float-delay: -3.4s;
+  --float-distance: 27px;
+  --float-shift: -9px;
+  --float-rebound-distance: -14px;
+  --float-rebound-shift: 6px;
+}
+
+.creative-bubble-dock:nth-child(7) {
+  --float-duration: 5.4s;
+  --float-delay: -1.6s;
+  --float-distance: -24px;
+  --float-shift: 10px;
+  --float-rebound-distance: 13px;
+  --float-rebound-shift: -9px;
+}
+
+.creative-bubble-dock:nth-child(8) {
+  --float-duration: 8.7s;
+  --float-delay: -6.1s;
+  --float-distance: 30px;
+  --float-shift: -13px;
+  --float-rebound-distance: -12px;
+  --float-rebound-shift: 9px;
+}
+
+.creative-bubble-dock:nth-child(9) {
+  --float-duration: 6.4s;
+  --float-delay: -0.8s;
+  --float-distance: -33px;
+  --float-shift: 8px;
+  --float-rebound-distance: 12px;
+  --float-rebound-shift: -7px;
+}
+
 @keyframes creative-bubble-float {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(-3deg);
